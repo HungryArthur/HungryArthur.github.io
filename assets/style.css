@@ -1,0 +1,167 @@
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(fonts/manrope-cyrillic-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+:root {
+  scrollbar-gutter: stable;
+  --ink: #191918;
+  --paper: #fcfbf8;
+  --red: #ed422d;
+  --pad: clamp(16px, 3.2vw, 72px);
+  font: 650 16px/1.45 Manrope, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, p { margin: 0 }
+button, a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color .18s, background .18s;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid var(--red); outline-offset: 2px }
+svg { width: 1.24em; height: 1.24em; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.icons { position: absolute; width: 0; height: 0 }
+header, footer, .toolbar, .viewer-top, .viewer-bottom { display: flex; align-items: center; justify-content: space-between }
+header, footer { padding: 24px var(--pad); font-size: 15px }
+.brand { gap: 9px; font-size: 21px; letter-spacing: -.055em; font-weight: 800 }
+nav, .tools, .tabs, .views, .intro p { display: flex; align-items: center }
+nav { gap: 32px }
+.social { padding: 9px 19px; border-radius: 40px; background: var(--ink); color: white; gap: 10px }
+.social svg, #source svg { width: 1.05em; height: 1.05em }
+.intro { padding: 0 var(--pad) clamp(35px,3.8vw,68px); text-align: center }
+h1 img { width: min(45vw, 710px); height: auto; display: block; margin: 0 auto 17px; transform: translateX(-0.7%) }
+.intro p { justify-content: center; gap: 14px; font-size: clamp(15px,1.23vw,21px); letter-spacing: -.02em; font-weight: 580 }
+.intro i { background: var(--red); width: 6px; height: 6px; border-radius: 50% }
+.toolbar { margin: 0 var(--pad) 17px; font-weight: 730; letter-spacing: -.02em }
+.toolbar button { gap: 8px; min-height: 40px; letter-spacing: inherit }
+.tabs { gap: 30px }
+.tabs button { position: relative; font-size: 17px; color: #737270 }
+.tabs button[aria-pressed=true] { color: var(--ink) }
+.tabs button[aria-pressed=true]::after {
+  content: ""; position: absolute; bottom: -2px; left: -2%; width: 105%; height: 6px;
+  background: var(--red); clip-path: polygon(0 45%,24% 7%,65% 0,98% 24%,100% 63%,74% 58%,30% 76%,1% 100%);
+}
+.tabs svg { width: 19px; height: 19px; stroke-width: 1.8 }
+.tabs button[aria-pressed=true] svg { fill: var(--red); color: var(--red) }
+small { font-size: 12px; font-weight: 700; color: #62605f; background: #ebeae5; padding: 2px 8px; border-radius: 15px }
+.tools { gap: 23px; font-size: 14px }
+.views { position: relative; padding-left: 17px; gap: 1px; margin-right: -8px }
+.views::before { content: ""; width: 1px; height: 20px; position: absolute; left: 0; background: #d0cfca }
+.views button { color: #a8a7a4; width: 37px }
+.views button[aria-pressed=true] { color: var(--ink) }
+.views svg { fill: currentColor; stroke: none; width: 21px; height: 21px }
+#gallery {
+  --cols: 6; --gap: 9px;
+  margin: 0 var(--pad); position: relative; overflow-anchor: none;
+}
+#gallery.compact { --cols: 10; --gap: 5px }
+.tile {
+  position: absolute; overflow: hidden; border-radius: 5px;
+  background: #eeedea; cursor: zoom-in;
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease }
+.up {
+  position: fixed; right: var(--pad); bottom: 25px; border-radius: 50%;
+  width: 46px; height: 46px; background: var(--paper); box-shadow: 0 3px 20px #0002;
+}
+.up[hidden] { display: none }
+.up svg { transform: rotate(-90deg) }
+html:has(dialog[open]) { overflow: hidden }
+dialog { padding: 0; border: 0; color: inherit }
+dialog::backdrop { background: #0b0a09b8 }
+.close, #prev, #next { height: 46px; width: 46px; font-size: 21px }
+#about { padding: 44px; width: min(94vw, 540px); border-radius: 20px; background: var(--paper) }
+#about .close { position: absolute; right: 10px; top: 10px }
+#about h2 { font-size: clamp(25px,4vw,36px); letter-spacing: -.055em; margin: 14px 0 }
+#about p { font-size: 16px; line-height: 1.65; font-weight: 520; margin: 0 0 17px }
+#about .social { margin-top: 8px }
+#viewer {
+  width: 100%; max-width: none; height: 100%; max-height: none;
+  color: white; background: #111110f5; margin: 0; font-size: 14px;
+}
+#viewer[open] { display: grid; grid-template-rows: 72px minmax(0,1fr) 72px }
+.viewer-top, .viewer-bottom { padding: 0 var(--pad); gap: 10px }
+.viewer-top button { margin-right: -10px }
+.viewer-bottom a { gap: 8px }
+.stage { display: flex; align-items: center; justify-content: center; touch-action: pan-y pinch-zoom }
+.stage img { display: block; max-width: 88%; max-height: 100%; object-fit: contain }
+#prev, #next { position: absolute; top: calc(50% - 23px); background: #282827cc; border-radius: 50% }
+#prev { left: 1.5vw; transform: rotate(180deg) }
+#next { right: 1.5vw }
+@media (hover: hover) {
+  .tile:hover img { transform: scale(1.035) }
+  .social:hover, #prev:hover, #next:hover { background: var(--red) }
+  .tabs button:hover, .tools button:hover, #about-button:hover, .close:hover, #source:hover, .up:hover { color: var(--red) }
+}
+@media (min-width: 1700px) { #gallery { --cols: 7 } #gallery.compact { --cols: 12 } }
+@media (max-width: 1150px) { #gallery { --cols: 5 } #gallery.compact { --cols: 8 } }
+@media (max-width: 900px) {
+  #gallery { --cols: 4; --gap: 7px }
+  #gallery.compact { --cols: 7 }
+  h1 img { width: 62vw }
+  .intro { padding-top: 20px }
+}
+@media (max-width: 680px) {
+  header { padding-block: 15px; font-size: 13px }
+  nav { gap: 16px }
+  .brand { font-size: 16px; gap: 5px }
+  .brand img { width: 39px; height: auto }
+  .social { padding: 8px 13px; gap: 6px }
+  .intro { padding: 32px 0 33px }
+  h1 img { width: 81vw; margin-bottom: 14px }
+  .intro p { gap: 8px; font-size: clamp(11px,3.35vw,15px) }
+  .intro i { width: 4px; height: 4px }
+  #gallery { --cols: 3; --gap: 5px }
+  #gallery.compact { --cols: 5; --gap: 3px }
+  .toolbar { margin-bottom: 12px }
+  .tabs { gap: 16px }
+  .tabs button { font-size: 14px; gap: 5px }
+  .tabs svg { width: 16px; height: 16px }
+  small { font-size: 10px; padding: 2px 5px }
+  .tools { gap: 8px }
+  #shuffle { width: 32px }
+  #shuffle span { display: none }
+  .views { padding-left: 7px }
+  .views button { width: 32px }
+  .views svg { width: 18px; height: 18px }
+  .tile { border-radius: 3px }
+  #about { padding: 28px }
+  #viewer[open] { grid-template-rows: 58px minmax(0,1fr) 110px }
+  .stage img { max-width: 100% }
+  #prev, #next { top: auto; bottom: 54px }
+  #prev { left: calc(50% - 60px) }
+  #next { right: calc(50% - 60px) }
+  .viewer-bottom { align-items: flex-end; padding-bottom: 18px; font-size: 12px }
+}
+@media (max-width: 520px) {
+  #gallery { --cols: 2; --gap: 6px }
+  #gallery.compact { --cols: 4 }
+}
+@media (max-width: 385px) {
+  .tabs svg, .brand img { display: none }
+  .tabs { gap: 10px; white-space: nowrap }
+  .tools { gap: 2px }
+  .tabs button { font-size: 13px }
+  .views button, #shuffle { width: 29px }
+  .toolbar { margin-inline: 10px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
