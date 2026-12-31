@@ -1,5 +1,5 @@
-const lime='#bafb42'
-const white='#d9dfe0'
+const blue='#2459f0'
+const ink='#273448'
 
 // Static technical illustrations for the three code projects.
 function illustration(id, draw) {
@@ -20,10 +20,10 @@ illustration('wave',ctx=>{
       const y=222+z*3.25-166*peak(14,-4,470)-96*peak(-34,-7,240)-40*peak(-9,23,120)
       const u=360+x*5.3+z*3
       ctx.lineTo(u,y)
-      ctx.fillStyle=z<0 ? white : lime
+      ctx.fillStyle=z<0 ? ink : blue
       if(x%2===0) ctx.fillRect(u,y,1.6,1.6)
     }
-    ctx.strokeStyle=z<0 ? '#cbd4df70' : '#bafb4288'
+    ctx.strokeStyle=z<0 ? '#28374c85' : '#2459f088'
     ctx.lineWidth=.8
     ctx.stroke()
   }
@@ -41,7 +41,7 @@ illustration('links',ctx=>{
   }
   function ring(x,highlight) {
     for(let i=0;i<15;i++) {
-      ctx.strokeStyle=highlight?'rgba(186,251,66,'+(.28+i*.045)+')':'rgba(215,226,233,'+(.22+i*.046)+')'
+      ctx.strokeStyle=highlight?'rgba(36,89,240,'+(.28+i*.045)+')':'rgba(26,36,50,'+(.22+i*.046)+')'
       ctx.lineWidth=1.35
       ctx.beginPath()
       ctx.roundRect(x-118+i*1.15,-65+i*1.15,236-i*2.3,130-i*2.3,65-i*1.15)
@@ -70,7 +70,7 @@ illustration('route',ctx=>{
     ctx.stroke()
   }
   ctx.lineWidth=3
-  ctx.strokeStyle=lime
+  ctx.strokeStyle=blue
   const points=[[116,256],[214,230],[301,248],[402,128],[493,158],[600,90]]
   ctx.beginPath()
   for(const p of points) ctx.lineTo(...p)
@@ -78,13 +78,13 @@ illustration('route',ctx=>{
   for(const [x,y] of points) {
     ctx.beginPath()
     ctx.arc(x,y,6,0,Math.PI*2)
-    ctx.fillStyle='#101213'
+    ctx.fillStyle='#ffffff'
     ctx.fill()
     ctx.stroke()
   }
   ctx.beginPath()
   ctx.arc(402,128,24,0,Math.PI*2)
-  ctx.fillStyle='#bafb4230'
+  ctx.fillStyle='#2459f030'
   ctx.fill()
   ctx.stroke()
 })

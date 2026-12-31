@@ -3,57 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090a0b">
+  <meta name="theme-color" content="#ffffff">
   <title>Arthur — Creative Technologist</title>
   <meta name="description" content="Портфолио Артура. Бэкенд на Go, машинное обучение, робототехника и интерактивная архитектура.">
-  <meta property="og:image" content="https://hungryarthur.github.io/contour.webp">
+  <meta property="og:image" content="https://hungryarthur.github.io/contour-day.webp">
   <link rel="icon" href="/mark.svg">
-  <link rel="preload" href="/contour.webp" as="image">
+  <link rel="preload" href="/contour-day.webp" as="image">
   <link rel="stylesheet" href="/src/style.css">
   <script type="module" src="/src/main.js"></script>
 </head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="prompt" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h8"/></symbol>
-    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10"/></symbol>
-    <symbol id="mesh" viewBox="0 0 24 24"><path d="m12 2-9 5v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10m0-20v10m-9 5 9-5 9 5"/></symbol>
-    <symbol id="frame" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.4"/><path d="m4 19 5-5 3 3 5-6 4 5"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-  </svg>
-  <header>
-    <div class="wrap bar">
-      <a href="#home" class="brand" aria-label="Arthur"><img src="/mark.svg" width="52" height="40" alt=""></a>
-      <nav id="nav">
-        <a href="#home" class="active" data-en="Home">Главная</a>
-        <a href="#projects" data-en="Projects">Проекты</a>
-        <a href="#about" data-en="About">Обо мне</a>
-        <a href="#contact" data-en="Contact">Контакты</a>
-      </nav>
-      <div class="tools">
-        <div class="langs"><button lang="ru" aria-pressed="true">RU</button><span>/</span><button lang="en" aria-pressed="false">EN</button></div>
-        <button id="launch" aria-label="Терминал"><svg><use href="#prompt"/></svg><span data-en="Terminal">Терминал</span></button>
-        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Меню"><i></i><i></i></button>
-      </div>
-    </div>
-  </header>
+<body id="top">
+  <!-- header -->
   <main>
-    <section id="home">
-      <div class="wrap hero">
-        <div class="intro">
-          <div class="eyebrow"><i></i> Creative Technologist</div>
-          <h1>Arthur<span>.</span></h1>
-          <p data-en="I build digital products and explore the world of architecture.">Создаю цифровые продукты<br>и исследую мир архитектуры.</p>
-          <div class="actions">
-            <a class="btn primary" href="#projects"><span data-en="View projects">Смотреть проекты</span><svg class="diagonal"><use href="#arrow"/></svg></a>
-            <a class="btn" href="#contact"><span data-en="Get in touch">Связаться</span><svg><use href="#arrow"/></svg></a>
-          </div>
+    <section class="wrap hero" id="home">
+      <div class="intro">
+        <div class="eyebrow">Creative Technologist</div>
+        <h1>Arthur<i>.</i></h1>
+        <p data-en="I build backend services and ML models. I’m also exploring architecture and 3D.">Разрабатываю сервисы и ML-модели.<br> Изучаю архитектуру и 3D.</p>
+        <div class="actions">
+          <a class="btn primary" href="/projects/"><span data-en="View projects">Смотреть проекты</span><svg><use href="#arrow"/></svg></a>
+          <a class="btn" href="#contact"><span data-en="Get in touch">Связаться</span></a>
         </div>
+      </div>
         <div class="visual">
           <div class="scene">
-            <img class="villa" src="/contour.webp" width="1536" height="1024" alt="Вилла «Контур». Бетонный фасад переходит в каркасный чертёж." fetchpriority="high">
+            <img class="villa" src="/contour-day.webp" width="1536" height="1024" alt="Вилла «Контур». Бетонный фасад переходит в каркасный чертёж." fetchpriority="high">
             <div class="model" tabindex="0" hidden></div>
-            <span class="figure">FIG. 01 &nbsp; / &nbsp; VILLA CONTOUR</span>
             <div class="spot first">
               <button aria-expanded="false" aria-label="01" aria-controls="note1">+</button>
               <div id="note1" hidden><b data-en="Cantilever">Консоль</b><p data-en="A deep roof overhang shades the upper floor and frames the terrace.">Вынос крыши затеняет второй этаж и обрамляет террасу.</p></div>
@@ -64,78 +39,58 @@
             </div>
             <div class="notice" role="status" hidden></div>
           </div>
-        </div>
-        <div class="bottom">
-          <a href="#projects" class="scroll"><svg viewBox="0 0 20 30"><rect x="2" y="1.5" width="16" height="26" rx="8"/><path d="M10 8v5"/></svg><span data-en="Scroll down">Листайте вниз</span></a>
           <div class="modes" role="group" aria-label="Вид">
             <button data-mode="render" aria-pressed="true"><svg><use href="#frame"/></svg><span data-en="Render">Рендер</span></button>
             <button data-mode="model" aria-pressed="false"><svg><use href="#cube"/></svg><span data-en="3D model">3D-модель</span></button>
             <button data-mode="wire" aria-pressed="false"><svg><use href="#mesh"/></svg><span data-en="Wireframe">Каркас</span></button>
           </div>
-          <svg class="axes" viewBox="0 0 84 72" aria-hidden="true">
-            <path d="M36 12v35L9 62m27-15 34 10"/><path stroke="var(--lime)" d="M36 16v31l33 10"/>
-            <circle cx="36" cy="47" r="2.8"/><text x="33" y="10">Y</text><text x="0" y="69">Z</text><text x="74" y="62">X</text>
-          </svg>
         </div>
-      </div>
     </section>
-    <section id="projects" class="wrap section">
-      <div class="eyebrow">01 / <span data-en="Selected work">Избранные работы</span></div>
-      <h2 data-en="Projects">Проекты</h2>
-      <div class="cards">
-        <a class="card" href="https://github.com/HungryArthur/ltv-lab" target="_blank" rel="noopener">
-          <div class="art" id="wave"></div>
-          <small>Machine learning &nbsp;/&nbsp; Python + Go</small>
-          <h3>Customer LTV Lab <svg><use href="#arrow"/></svg></h3>
-          <p data-en="Predicting 30-day customer value from daily activity. A Go CLI orchestrates data preparation and model training in Python.">Прогноз ценности клиента за 30 дней по его активности. Утилита на Go управляет подготовкой данных и обучением моделей на Python.</p>
-        </a>
-        <a class="card" href="https://github.com/HungryArthur/go-shortener" target="_blank" rel="noopener">
-          <div class="art" id="links"></div>
-          <small>Backend &nbsp;/&nbsp; Go + PostgreSQL</small>
-          <h3>Go Shortener <svg><use href="#arrow"/></svg></h3>
-          <p data-en="A URL shortener with three storage options. Save links in memory, in a JSON file or in PostgreSQL.">Сервис коротких ссылок с тремя вариантами хранения данных — в памяти, в JSON-файле или в PostgreSQL.</p>
-        </a>
-        <a class="card" href="https://github.com/HungryArthur/ros_champ" target="_blank" rel="noopener">
-          <div class="art" id="route"></div>
-          <small>Robotics &nbsp;/&nbsp; ROS + OpenCV</small>
-          <h3>TurtleBro <svg><use href="#arrow"/></svg></h3>
-          <p data-en="A mobile robot follows road markings, reacts to traffic lights and parks using visual markers.">Робот ориентируется по разметке, реагирует на светофор и паркуется по визуальным маркерам.</p>
-        </a>
-        <a class="card" id="villaProject" href="#home">
-          <div class="art"><img loading="lazy" src="/contour.webp" alt="" width="1536" height="1024"></div>
-          <small>Architecture &nbsp;/&nbsp; Three.js</small>
-          <h3>Villa Contour <svg><use href="#arrow"/></svg></h3>
-          <p data-en="An architectural study for this portfolio. Explore an AI-generated render and a simplified 3D model with a wireframe view.">Архитектурный концепт для портфолио. Сгенерированный ИИ рендер и упрощённая 3D-модель с режимом каркаса.</p>
-        </a>
-      </div>
+    <section id="skills" class="wrap section">
+      <h2 data-en="Skills">Навыки</h2>
+      <dl>
+        <div>
+          <dt>
+            <svg viewBox="0 0 32 32"><path d="m9 8-7 8 7 8m14-16 7 8-7 8m-4-20-6 24"/></svg>
+            <span data-en="Backend">Бэкенд</span>
+          </dt>
+          <dd>Go, PostgreSQL, Docker</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="5" r="3"/><circle cx="5" cy="13" r="3"/><circle cx="27" cy="13" r="3"/><circle cx="9" cy="26" r="3"/><circle cx="23" cy="26" r="3"/><circle cx="16" cy="16" r="3"/><path d="m7.5 11 6-4m5 0 6 4m-19 5L8 23m18.5-7L24 23m-4 3h-8m4-18v5m-8 1 5 1m6 0 5-1m-10 4-3 5m7-5 3 5"/></svg>
+            <span data-en="Machine learning">Машинное обучение</span>
+          </dt>
+          <dd>Python, Polars, CatBoost</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 32 32"><rect x="4" y="9" width="24" height="18" rx="5"/><path d="M16 9V4m-2 0h4M4 16H2v5h2m24-5h2v5h-2m-17-6v3m10-3v3m-8 4h6"/></svg>
+            <span data-en="Robotics">Робототехника</span>
+          </dt>
+          <dd>ROS, OpenCV, Python</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 32 32"><path d="M3 27V10l12-7 14 7v17M3 27h26M15 3v24m-6 0V14l6-3m0 0 8 4v12"/></svg>
+            <span data-en="Architecture & 3D">Архитектура и 3D</span>
+          </dt>
+          <dd>Three.js, WebGL</dd>
+        </div>
+      </dl>
     </section>
     <section id="about" class="wrap section">
-      <div class="eyebrow">02 / <span data-en="Background">Профиль</span></div>
       <h2 data-en="About me">Обо мне</h2>
-      <div class="bio">
-        <p data-en="I’m Arthur. I write backend services in Go and work with machine learning in Python. I’m also studying architecture, exploring how space, light and materials come together in a browser.">Я Артур. Пишу бэкенд на Go и работаю с машинным обучением на Python. Параллельно изучаю архитектуру и пробую передать в браузере объём, свет и фактуру материалов.</p>
-        <dl>
-          <div><dt>Backend</dt><dd>Go, PostgreSQL, Docker</dd></div>
-          <div><dt>ML & Robotics</dt><dd>Python, OpenCV, ROS</dd></div>
-          <div><dt data-en="Architecture">Архитектура</dt><dd data-en="3D studies, Three.js">3D-этюды, Three.js</dd></div>
-        </dl>
-      </div>
+      <p data-en="I’m Arthur. I write backend services in Go and train models in Python. In architecture, I’m exploring how to convey space, light and materials in a browser.">Я Артур. Пишу бэкенд на Go и обучаю модели на Python. В архитектуре меня интересует, как передать объём, свет и фактуру материалов в браузере.</p>
     </section>
     <section id="contact" class="wrap section">
-      <div class="eyebrow">03 / <span data-en="Contact">Контакты</span></div>
-      <h2 data-en="Let’s talk">Обсудим проект?</h2>
+      <h2 data-en="Contact">Контакты</h2>
       <div class="actions">
         <a class="btn primary" href="https://t.me/HungryArthur" target="_blank" rel="noopener">Telegram <svg><use href="#arrow"/></svg></a>
         <a class="btn" href="https://github.com/HungryArthur" target="_blank" rel="noopener">GitHub <svg><use href="#arrow"/></svg></a>
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© Arthur</span><a href="#home"><span data-en="Back to top">Наверх</span><svg><use href="#arrow"/></svg></a></footer>
-  <dialog aria-label="Terminal">
-    <div class="title"><svg><use href="#prompt"/></svg> arthur@portfolio: ~<button aria-label="Закрыть" class="close"><svg><use href="#close"/></svg></button></div>
-    <div class="log" role="log" aria-live="polite"></div>
-    <form><label for="command">➜ ~</label><input id="command" autocomplete="off" spellcheck="false" autocapitalize="none" autofocus maxlength="80"></form>
-    <div class="commands"></div>
-  </dialog>
+  <!-- footer -->
 </body>
 </html>

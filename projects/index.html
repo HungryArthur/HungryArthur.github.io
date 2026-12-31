@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Проекты — Arthur</title>
+  <meta name="description" content="Проекты Артура. Бэкенд на Go, машинное обучение, робототехника и интерактивная архитектура.">
+  <meta property="og:image" content="https://hungryarthur.github.io/contour-day.webp">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/art.js"></script>
+</head>
+<body id="top">
+  <!-- header -->
+  <main class="wrap projects" id="projects">
+    <h1><span data-en="Projects">Проекты</span><i>.</i></h1>
+      <div class="cards">
+        <a class="card" href="https://github.com/HungryArthur/ltv-lab" target="_blank" rel="noopener">
+          <div class="art" id="wave"></div>
+          <small>Machine learning &nbsp;/&nbsp; Python + Go</small>
+          <h2>Customer LTV Lab <svg><use href="#arrow"/></svg></h2>
+          <p data-en="Predicting 30-day customer value from daily activity. A Go CLI orchestrates data preparation and model training in Python.">Прогноз ценности клиента за 30 дней по его активности. Утилита на Go управляет подготовкой данных и обучением моделей на Python.</p>
+        </a>
+        <a class="card" href="https://github.com/HungryArthur/go-shortener" target="_blank" rel="noopener">
+          <div class="art" id="links"></div>
+          <small>Backend &nbsp;/&nbsp; Go + PostgreSQL</small>
+          <h2>Go Shortener <svg><use href="#arrow"/></svg></h2>
+          <p data-en="A URL shortener with three storage options. Save links in memory, in a JSON file or in PostgreSQL.">Сервис коротких ссылок с тремя вариантами хранения данных — в памяти, в JSON-файле или в PostgreSQL.</p>
+        </a>
+        <a class="card" href="https://github.com/HungryArthur/ros_champ" target="_blank" rel="noopener">
+          <div class="art" id="route"></div>
+          <small>Robotics &nbsp;/&nbsp; ROS + OpenCV</small>
+          <h2>TurtleBro <svg><use href="#arrow"/></svg></h2>
+          <p data-en="A mobile robot follows road markings, reacts to traffic lights and parks using visual markers.">Робот ориентируется по разметке, реагирует на светофор и паркуется по визуальным маркерам.</p>
+        </a>
+        <a class="card" id="villaProject" href="/?view=3d#home">
+          <div class="art"><img loading="lazy" src="/contour-day.webp" alt="" width="1536" height="1024"></div>
+          <small>Architecture &nbsp;/&nbsp; Three.js</small>
+          <h2>Villa Contour <svg><use href="#arrow"/></svg></h2>
+          <p data-en="An architectural study for this portfolio. Explore an AI-generated render and a simplified 3D model with a wireframe view.">Архитектурный концепт для портфолио. Сгенерированный ИИ рендер и упрощённая 3D-модель с режимом каркаса.</p>
+        </a>
+      </div>
+  </main>
+  <!-- footer -->
+</body>
+</html>

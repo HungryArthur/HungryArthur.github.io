@@ -2,7 +2,7 @@ import * as THREE from 'three'
 
 // Dimensions are in metres. The façade faces +Z and the y axis points up.
 function buildVilla(solid, drawing) {
-  const concrete = new THREE.MeshStandardMaterial({ color: 0xb9b6af, roughness: .9 })
+  const concrete = new THREE.MeshStandardMaterial({ color: 0xdeddd9, roughness: .9 })
   const stone = new THREE.MeshStandardMaterial({ color: 0x646466 })
   const metal = new THREE.MeshStandardMaterial({ color: 0x222323 })
   const oak = new THREE.MeshStandardMaterial({ color: 0x835235 })
@@ -10,8 +10,8 @@ function buildVilla(solid, drawing) {
   const glass = new THREE.MeshStandardMaterial({
     color: 0x58707c, transparent: true, opacity: .28, depthWrite: false,
   })
-  const fine = new THREE.LineBasicMaterial({ color: 0xcbd8e4, transparent: true, opacity: .42 })
-  const accent = new THREE.LineBasicMaterial({ color: 0xbafb42, transparent: true, opacity: .78 })
+  const fine = new THREE.LineBasicMaterial({ color: 0x324560, transparent: true, opacity: .42 })
+  const accent = new THREE.LineBasicMaterial({ color: 0x2459f0, transparent: true, opacity: .78 })
   const cube = new THREE.BoxGeometry()
   const edges = new THREE.EdgesGeometry(cube)
   function block(mat, x,y,z, w,h,d, ink=fine) {
@@ -79,7 +79,7 @@ function buildVilla(solid, drawing) {
   const random = () => (seed=seed*16807%2147483647)/2147483647
   const rock = new THREE.DodecahedronGeometry(1,0)
   const rockEdges = new THREE.EdgesGeometry(rock)
-  const rocks = [0x383a39,0x252827,0x454745].map(color =>
+  const rocks = [0x878781,0xa6a6a0,0x696b69].map(color =>
     new THREE.MeshStandardMaterial({color, flatShading:true}))
   for (let i=0;i<145;i++) {
     const angle = i*2.4, radius = Math.sqrt(random())
@@ -146,7 +146,7 @@ export function createViewer(container) {
   Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:45})
   sun.shadow.normalBias=.025
   scene.add(solid,drawing,sun,new THREE.HemisphereLight(0xe8efff,0x827e7e,1.45))
-  const grid = new THREE.GridHelper(28,28,0xbafb42,0x61676e)
+  const grid = new THREE.GridHelper(28,28,0x2459f0,0x61676e)
   grid.position.y=-2.8
   grid.material.transparent=true
   grid.material.opacity=.28

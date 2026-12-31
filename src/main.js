@@ -1,10 +1,9 @@
-import './art.js'
-
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 const nav = $('#nav')
 const menu = $('#menu')
 const links = all('nav a')
+const onProjects = !!$('#projects')
 const dialog = $('dialog')
 const model = $('.model')
 const notice = $('.notice')
@@ -46,12 +45,28 @@ document.addEventListener('keydown',e=>{
 })
 
 function highlightSection() {
+  if(!onProjects && location.hash==='#projects') {
+    location.replace('/projects/')
+    return
+  }
   const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 3
-  const current = atEnd ? links.at(-1) : links.findLast(a=>$(a.hash).getBoundingClientRect().top<=innerHeight*.27)
-  links.forEach(a=>a.classList.toggle('active',a===current))
+  // On large screens the last two anchors can share the same scroll position.
+  const requested = links.find(a=>a.hash && a.hash===location.hash)
+  let current
+  if(onProjects) current=links.find(a=>!a.hash)
+  else if(window.scrollY<2) current=links[0]
+  else if(atEnd) {
+    const skillsVisible=requested?.hash==='#skills' && $('#skills').getBoundingClientRect().top>=0
+    current=skillsVisible ? requested : links.at(-1)
+  } else current=links.findLast(a=>a.hash && $(a.hash).getBoundingClientRect().top<=innerHeight*.27)
+  for(const link of links) {
+    if(link===current) link.setAttribute('aria-current',onProjects ? 'page' : 'location')
+    else link.removeAttribute('aria-current')
+  }
 }
 window.addEventListener('scroll',highlightSection,{passive:true})
 window.addEventListener('resize',highlightSection)
+window.addEventListener('hashchange',highlightSection)
 highlightSection()
 
 let mode='render'
@@ -59,6 +74,7 @@ let viewer
 let status=''
 let hintTimer
 function updateNotice() {
+  if(!notice) return
   clearTimeout(hintTimer)
   notice.hidden=!status
   notice.textContent={
@@ -109,7 +125,7 @@ async function switchMode(next) {
   updateNotice()
 }
 all('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode))
-$('#villaProject').onclick=()=>switchMode('model')
+
 
 const fields=all('[data-en]').map(el=>[el,el.innerHTML])
 const labels=[
@@ -124,8 +140,9 @@ function setLanguage(lang) {
     if(english) el.textContent=el.dataset.en
     else el.innerHTML=ru
   }
-  for(const [el,ru,en] of labels) el.setAttribute('aria-label',t(ru,en))
-  $('.villa').alt=t('Вилла «Контур». Бетонный фасад переходит в каркасный чертёж.','Villa Contour. A concrete façade merging into a wireframe drawing.')
+  for(const [el,ru,en] of labels) el?.setAttribute('aria-label',t(ru,en))
+  if(onProjects) document.title=t('Проекты — Arthur','Projects — Arthur')
+  else $('.villa').alt=t('Вилла «Контур». Бетонный фасад переходит в каркасный чертёж.','Villa Contour. A concrete façade merging into a wireframe drawing.')
   all('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang))
   updateNotice()
   highlightSection()
@@ -138,6 +155,8 @@ let lang
 try { lang=localStorage.getItem('language') } catch {}
 setLanguage(lang==='en'?'en':'ru')
 
+if(model && new URLSearchParams(location.search).get('view')==='3d') switchMode('model')
+
 const log=$('.log')
 const input=$('#command')
 function print(text,isInput=false) {
@@ -149,18 +168,27 @@ function print(text,isInput=false) {
 const commands={
   help:()=>print(t('Выберите команду внизу или введите её вручную.','Select a command below or type it in.')+'\n'+
     'about · skills · projects · contact · 3d · clear · exit'),
-  about:()=>print($('.bio p').textContent),
-  skills:()=>all('dl div').forEach(row=>print(row.firstElementChild.textContent+' → '+row.lastElementChild.textContent)),
+  about:()=>onProjects ? navigate('about') : print($('#about p').textContent),
+  skills:()=>onProjects ? navigate('skills') : all('dl div').forEach(row=>
+    print(row.querySelector('span').textContent+' → '+row.querySelector('dd').textContent)),
   projects:()=>navigate('projects'),
   contact:()=>navigate('contact'),
-  '3d':()=>{navigate('home');switchMode('model')},
+  '3d':()=> {
+    if(onProjects) navigate('model')
+    else { navigate('home'); switchMode('model') }
+  },
   clear:()=>log.replaceChildren(),
   exit:()=>dialog.close()
 }
 function navigate(id) {
   dialog.close()
-  location.hash=id
-  $('#'+id).scrollIntoView()
+  if(id==='model') location.href='/?view=3d#home'
+  else if(id==='projects') location.href='/projects/'
+  else if(onProjects) location.href='/#'+id
+  else {
+    location.hash=id
+    $('#'+id).scrollIntoView()
+  }
 }
 function run(command) {
   const key=command.trim().toLowerCase()
