@@ -56,8 +56,8 @@ function highlightSection() {
   if(onProjects) current=links.find(a=>!a.hash)
   else if(window.scrollY<2) current=links[0]
   else if(atEnd) {
-    const skillsVisible=requested?.hash==='#skills' && $('#skills').getBoundingClientRect().top>=0
-    current=skillsVisible ? requested : links.at(-1)
+    const targetVisible=requested && $(requested.hash).getBoundingClientRect().top>=0
+    current=targetVisible ? requested : links.at(-1)
   } else current=links.findLast(a=>a.hash && $(a.hash).getBoundingClientRect().top<=innerHeight*.27)
   for(const link of links) {
     if(link===current) link.setAttribute('aria-current',onProjects ? 'page' : 'location')
@@ -129,6 +129,7 @@ all('[data-mode]').forEach(b=>b.onclick=()=>switchMode(b.dataset.mode))
 
 const fields=all('[data-en]').map(el=>[el,el.innerHTML])
 const labels=[
+  [$('.brand'),'Амарян Артур','Arthur Amaryan'],
   [menu,'Меню','Menu'],[$('#launch'),'Терминал','Terminal'],[$('.close'),'Закрыть','Close'],
   [$('.modes'),'Вид модели','Model view'],[model,'Вращение модели стрелками','Rotate using arrow keys'],
   [spots[0],'Консоль','Cantilever'],[spots[1],'Каркас','Structural frame']
@@ -141,8 +142,9 @@ function setLanguage(lang) {
     else el.innerHTML=ru
   }
   for(const [el,ru,en] of labels) el?.setAttribute('aria-label',t(ru,en))
-  if(onProjects) document.title=t('Проекты — Arthur','Projects — Arthur')
-  else $('.villa').alt=t('Вилла «Контур». Бетонный фасад переходит в каркасный чертёж.','Villa Contour. A concrete façade merging into a wireframe drawing.')
+  document.title=onProjects ? t('Проекты — Амарян Артур','Projects — Arthur Amaryan')
+    : t('Амарян Артур — Портфолио','Arthur Amaryan — Portfolio')
+  if(!onProjects) $('.villa').alt=t('Вилла «Контур». Бетонный фасад переходит в каркасный чертёж.','Villa Contour. A concrete façade merging into a wireframe drawing.')
   all('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang))
   updateNotice()
   highlightSection()
@@ -163,14 +165,16 @@ function print(text,isInput=false) {
   const row=document.createElement(isInput?'b':'div')
   row.textContent=text
   log.append(row)
-  log.scrollTop=log.scrollHeight
+  log.scrollTop=log.scrollHeight-Math.max(log.clientHeight,row.offsetHeight+40)
 }
 const commands={
   help:()=>print(t('Выберите команду внизу или введите её вручную.','Select a command below or type it in.')+'\n'+
     'about · skills · projects · contact · 3d · clear · exit'),
-  about:()=>onProjects ? navigate('about') : print($('#about p').textContent),
-  skills:()=>onProjects ? navigate('skills') : all('dl div').forEach(row=>
-    print(row.querySelector('span').textContent+' → '+row.querySelector('dd').textContent)),
+  about:()=>onProjects ? navigate('about') : print(all('#about p').map(p=>p.textContent).join('\n\n')),
+  skills:()=>onProjects ? navigate('skills') : all('#skills dl div').forEach(row=>{
+    const technologies=[...row.querySelectorAll('dd span')].map(el=>el.textContent)
+    print(row.querySelector('dt').textContent+' → '+technologies.join(', '))
+  }),
   projects:()=>navigate('projects'),
   contact:()=>navigate('contact'),
   '3d':()=> {

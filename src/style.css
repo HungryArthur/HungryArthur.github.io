@@ -48,10 +48,10 @@ nav a:hover,.langs button:hover,footer a:hover { color:var(--blue) }
 
 .hero { display:grid; grid-template-columns:45% 55%; align-items:center; padding:clamp(14px,1.3vw,24px) 0 clamp(24px,2vw,40px) }
 .intro { padding-block:26px 42px }
-.eyebrow,small { font:400 clamp(11px,.9vw,15px) var(--mono); text-transform:uppercase; letter-spacing:.095em; color:var(--secondary) }
-.eyebrow { display:flex; gap:12px; align-items:center }
-.eyebrow:before { content:""; width:30px; height:2px; background:var(--blue) }
-h1 { font-size:clamp(84px,9.9vw,174px); line-height:1.04; font-weight:700; margin:14px 0 22px -.05em; letter-spacing:-.066em }
+h1 { font-size:min(7.45vw,132px); line-height:1; font-weight:700; margin:0 0 24px -.045em; letter-spacing:-.06em }
+.intro h1 span { display:block }
+.intro h1 { line-height:1.055; letter-spacing:-.045em }
+.intro h1 span:last-child::after { content:""; display:inline-block; width:.125em; height:.125em; margin-left:.06em; background:var(--blue) }
 h1 i { color:var(--blue); font-style:normal; margin-left:.02em }
 .intro p { color:#525761; font-size:clamp(18px,1.52vw,27px); line-height:1.5; letter-spacing:-.025em; max-width:19em; text-wrap:balance }
 .actions { gap:12px; margin-top:clamp(28px,2.6vw,48px) }
@@ -87,13 +87,16 @@ h1 i { color:var(--blue); font-style:normal; margin-left:.02em }
 h2 { font-size:clamp(34px,3vw,54px); line-height:1.18; letter-spacing:-.052em; font-weight:650 }
 #skills { padding-top:clamp(28px,2.2vw,44px) }
 dl { display:grid; grid-template-columns:repeat(4,1fr); margin-top:clamp(24px,1.95vw,40px) }
-dl div { padding-inline:clamp(22px,2.75vw,52px) 12px; border-left:1px solid var(--line) }
+dl div { padding-inline:clamp(20px,2.35vw,44px) 10px; border-left:1px solid var(--line) }
 dl div:first-child { padding-left:0; border:0 }
 dt { font-size:clamp(17px,1.43vw,25px); letter-spacing:-.035em; font-weight:650 }
-dt svg { display:block; color:var(--blue); width:clamp(28px,2.25vw,38px); height:auto; margin-bottom:16px; stroke-width:1.85 }
-dd { color:var(--secondary); margin-top:7px; font-size:clamp(14px,1.08vw,19px); letter-spacing:-.01em }
+dd { display:flex; gap:clamp(16px,1.8vw,34px); margin-top:18px; font-size:clamp(13px,.99vw,17px); color:var(--secondary); letter-spacing:-.01em }
+dd span { display:grid; justify-items:center; gap:7px }
+dd img { width:clamp(28px,2.35vw,40px); height:auto; aspect-ratio:1; object-fit:contain }
+dd img[src$="webgl.svg"] { width:clamp(55px,4.5vw,76px); height:clamp(28px,2.35vw,40px) }
 #about,#contact { display:grid; grid-template-columns:1fr 2fr; align-items:baseline }
-#about p { max-width:56ch; font-size:clamp(19px,1.55vw,26px); line-height:1.55; color:#414651; letter-spacing:-.02em }
+#about p { max-width:65ch; font-size:clamp(17px,1.32vw,22px); line-height:1.65; color:#414651; letter-spacing:-.012em }
+#about p + p { margin-top:1em }
 #contact .actions { margin:0 }
 footer { justify-content:space-between; padding-block:30px; color:var(--secondary); font-size:14px }
 footer a { gap:10px }
@@ -106,7 +109,7 @@ footer svg { width:17px; transform:rotate(-45deg) }
 .art img,.art canvas { display:block; width:100%; height:100%; object-fit:contain; transition:transform .6s }
 .art img { mix-blend-mode:multiply }
 .card:hover .art>* { transform:scale(1.05) }
-small { font-size:12px; letter-spacing:.045em }
+small { font:400 12px var(--mono); text-transform:uppercase; letter-spacing:.045em; color:var(--secondary) }
 .card h2 { display:flex; align-items:center; justify-content:space-between; font-size:clamp(25px,2.2vw,40px); letter-spacing:-.04em; margin:10px 0 }
 .card svg { width:.95em; height:.95em; stroke-width:1.5 }
 .card:hover h2 { color:var(--blue) }
@@ -131,9 +134,7 @@ input { flex:1; min-width:0; outline:none!important; caret-color:var(--blue) }
   #skills { padding-top:24px }
   dl { margin-top:20px }
   dl div { padding-left:2vw }
-  dt { display:flex; gap:10px; align-items:center; font-size:clamp(16px,1.36vw,24px) }
-  dt svg { width:1.35em; margin:0; flex:none }
-  dd { margin-left:calc(clamp(16px,1.36vw,24px) * 1.35 + 10px) }
+  dd { margin-top:13px }
 }
 @media(max-width:1150px){
   :root { --gutter:5vw }
@@ -149,8 +150,7 @@ input { flex:1; min-width:0; outline:none!important; caret-color:var(--blue) }
   .intro p { font-size:17px }
   dl { grid-template-columns:1fr 1fr; gap:32px }
   dl div { padding:0; border:none }
-  dt svg { display:inline-block; vertical-align:middle; margin:0 10px 0 0 }
-  dd { margin-left:43px }
+  dd { gap:26px }
 }
 @media(max-width:800px){
   :root { --bar:66px; --gutter:6vw }
@@ -165,8 +165,7 @@ input { flex:1; min-width:0; outline:none!important; caret-color:var(--blue) }
   .langs { font-size:12px; gap:6px }
   .hero { grid-template-columns:100%; padding:0 0 26px }
   .intro { padding:40px 0 18px }
-  .eyebrow { font-size:11px }
-  h1 { font-size:clamp(78px,20vw,118px); margin:10px 0 14px -.045em }
+  h1 { font-size:min(16vw,90px); margin-bottom:18px }
   .intro p { font-size:clamp(16px,4.45vw,21px); line-height:1.45; max-width:22em }
   .actions { margin-top:24px; gap:12px }
   .btn { height:47px; padding-inline:20px; font-size:14px; gap:12px }
@@ -184,10 +183,10 @@ input { flex:1; min-width:0; outline:none!important; caret-color:var(--blue) }
   .projects h1 { font-size:clamp(52px,13vw,80px) }
 }
 @media(max-width:600px){
-  dl { grid-template-columns:100%; gap:26px; margin-top:24px }
+  dl { grid-template-columns:100%; gap:30px; margin-top:24px }
   dt { font-size:18px }
-  dt svg { width:26px; margin-right:14px }
-  dd { margin:3px 0 0 45px }
+  dd { gap:clamp(30px,9vw,42px); margin-top:14px; font-size:14px }
+  dd img { width:32px }
 }
 @media(max-width:380px){
   .btn { padding-inline:15px; font-size:13px; gap:8px }
@@ -200,7 +199,6 @@ input { flex:1; min-width:0; outline:none!important; caret-color:var(--blue) }
 @media(max-width:345px){
   #launch span { display:none }
   .btn { padding-inline:12px }
-  h1 { font-size:23vw }
 }
 @media(prefers-reduced-motion:no-preference){
   @keyframes arrive { from { opacity:0; transform:translateY(8px) } }
