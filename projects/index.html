@@ -5,18 +5,37 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>Проекты — Амарян Артур</title>
-  <meta name="description" content="Проекты Артура Амаряна. Бэкенд на Go, машинное обучение, робототехника и интерактивная архитектура.">
-  <meta property="og:image" content="https://hungryarthur.github.io/contour-day.webp">
+  <meta name="description" content="Проекты Артура Амаряна. Настольные игры Memzis, образовательная платформа Kodlumo, бэкенд, машинное обучение, робототехника и архитектура.">
+  <meta property="og:image" content="https://hungryarthur.github.io/projects/memzis.webp">
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/src/style.css">
   <script type="module" src="/src/main.js"></script>
   <script type="module" src="/src/art.js"></script>
+  <script type="module" src="/src/gallery.js"></script>
 </head>
 <body id="top">
   <!-- header -->
   <main class="wrap projects" id="projects">
     <h1><span data-en="Projects">Проекты</span><i>.</i></h1>
       <div class="cards">
+        <a class="card" id="memzis" href="/projects/memzis.webp" aria-haspopup="dialog">
+          <div class="art preview">
+            <img src="/projects/memzis.webp" width="1800" height="1035" alt="">
+            <span><svg><use href="#frame"/></svg><span data-en="3 screenshots">3 скриншота</span></span>
+          </div>
+          <small>React · Node.js · Socket.IO</small>
+          <h2>Memzis <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></h2>
+          <p data-en="13 party games in your browser. Create a room, share the code with friends and play together in real time.">13 настольных игр для компании прямо в браузере. Создайте комнату, отправьте код друзьям и играйте вместе в реальном времени.</p>
+        </a>
+        <a class="card" id="kodlumo" href="/projects/kodlumo.webp" aria-haspopup="dialog">
+          <div class="art preview">
+            <img src="/projects/kodlumo.webp" width="1800" height="1035" alt="">
+            <span><svg><use href="#frame"/></svg><span data-en="3 screenshots">3 скриншота</span></span>
+          </div>
+          <small>React · Go · PostgreSQL</small>
+          <h2>Kodlumo <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></h2>
+          <p data-en="A peer learning platform for programming, languages and architecture. Students solve problems, compare approaches and give each other feedback.">Платформа для изучения программирования, языков и архитектуры. Участники решают задачи, сравнивают подходы и дают друг другу обратную связь.</p>
+        </a>
         <a class="card" href="https://github.com/HungryArthur/ltv-lab" target="_blank" rel="noopener">
           <div class="art" id="wave"></div>
           <small>Machine learning &nbsp;/&nbsp; Python + Go</small>
@@ -44,5 +63,18 @@
       </div>
   </main>
   <!-- footer -->
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-bar">
+      <strong id="gallery-title"></strong>
+      <a target="_blank" rel="noopener"><svg><use href="#arrow"/></svg><span class="sr-only" data-en="Open full-size image in a new tab">Открыть оригинал в новой вкладке</span></a>
+      <button class="dismiss" autofocus><svg><use href="#close"/></svg><span class="sr-only" data-en="Close">Закрыть</span></button>
+    </div>
+    <div class="gallery-image"><img alt=""></div>
+    <div class="gallery-bar">
+      <div aria-live="polite" aria-atomic="true"><small></small><span id="caption"></span></div>
+      <button class="prev"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="sr-only" data-en="Previous screenshot">Предыдущий скриншот</span></button>
+      <button class="next"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span class="sr-only" data-en="Next screenshot">Следующий скриншот</span></button>
+    </div>
+  </dialog>
 </body>
 </html>

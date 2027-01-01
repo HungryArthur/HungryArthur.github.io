@@ -106,7 +106,7 @@ footer svg { width:17px; transform:rotate(-45deg) }
 .art { overflow:hidden; aspect-ratio:1.97; background:#f4f6f9; border-radius:14px; margin-bottom:22px }
 .art img,.art canvas { display:block; width:100%; height:100%; object-fit:contain; transition:transform .6s }
 .art img { mix-blend-mode:multiply }
-.card:hover .art>* { transform:scale(1.05) }
+.card:hover .art>:is(img,canvas) { transform:scale(1.05) }
 small { font:400 12px var(--mono); text-transform:uppercase; letter-spacing:.045em; color:var(--secondary) }
 .card h2 { display:flex; align-items:center; justify-content:space-between; font-size:clamp(25px,2.2vw,40px); letter-spacing:-.04em; margin:10px 0 }
 .card svg { width:.95em; height:.95em; stroke-width:1.5 }
@@ -124,6 +124,38 @@ form { border-block:1px solid var(--line) }
 input { flex:1; min-width:0; outline:none!important; caret-color:var(--blue) }
 .commands button { font-size:12px; border:1px solid var(--line); border-radius:6px; padding:5px 9px }
 .commands button:hover { color:var(--blue) }
+
+.preview { position:relative; aspect-ratio:1.66; display:grid; place-items:center; background:linear-gradient(130deg,#e0f6ec,#a0ddce) }
+#kodlumo .preview { background:linear-gradient(130deg,#fce0ec,#c6b5ef) }
+.preview img { width:89%; height:auto; border-radius:9px; mix-blend-mode:normal; box-shadow:0 10px 24px #15132d33,0 2px 5px #15132d1a }
+.preview>span { position:absolute; right:3%; bottom:5%; display:flex; align-items:center; gap:6px; padding:7px 11px; border-radius:24px; background:#fffffff5; box-shadow:0 2px 10px #14151822; font:650 12px "Manrope Variable",sans-serif }
+.preview span svg { width:16px; height:16px }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+html:has(#gallery[open]) { overflow:hidden }
+#gallery { width:min(94vw,1250px,calc(160dvh - 208px)); min-width:min(94vw,500px); max-height:94dvh; border:0; font:inherit }
+#gallery[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; height:min(94dvh,calc(68vw + 130px),1060px) }
+#gallery::backdrop { background:#0b0d17ac }
+.gallery-image { background:#101013; touch-action:pan-y pinch-zoom }
+.gallery-image img { display:block; width:100%; height:100%; object-fit:contain }
+.gallery-bar { display:flex; align-items:center; gap:4px; padding:8px 12px 8px 20px; font-size:14px }
+.gallery-bar strong { font-size:20px; letter-spacing:-.04em }
+.gallery-bar>:first-child { margin-right:auto }
+.gallery-bar small { display:inline-block; margin-right:14px }
+.gallery-bar :is(button,a) { display:grid; place-items:center; width:44px; height:44px; flex:none; border-radius:50% }
+.gallery-bar :focus-visible { outline-offset:-3px }
+.gallery-bar :is(button,a):hover { color:var(--blue); background:#f1f5ff }
+@media(min-width:801px) and (max-height:820px) {
+  .projects { padding-top:36px }
+  .projects h1 { font-size:clamp(62px,5.7vw,82px); margin-bottom:.5em }
+}
+@media(max-width:600px) {
+  .gallery-bar { padding:6px 8px 6px 14px; font-size:13px }
+  .gallery-bar small { display:block; margin-bottom:3px }
+  .preview>span { font-size:11px; padding:5px 9px }
+}
+@media(max-height:500px) {
+  .gallery-bar { padding-block:0 }
+}
 
 @media(min-width:961px) and (min-aspect-ratio: 5/3) {
   .hero { padding-block:8px 18px }

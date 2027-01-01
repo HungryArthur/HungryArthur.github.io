@@ -4,7 +4,7 @@ const nav = $('#nav')
 const menu = $('#menu')
 const links = all('nav a')
 const onProjects = !!$('#projects')
-const dialog = $('dialog')
+const dialog = $('#terminal')
 const model = $('.model')
 const notice = $('.notice')
 const spots = all('.spot button')
@@ -38,7 +38,7 @@ document.addEventListener('keydown',e=>{
     closeSpots()
     toggleMenu(false)
   }
-  if(e.key==='\u0060' && !dialog.open && !e.ctrlKey && !e.altKey) {
+  if(e.key==='\u0060' && !$('dialog[open]') && !e.ctrlKey && !e.altKey) {
     e.preventDefault()
     launchTerminal()
   }
