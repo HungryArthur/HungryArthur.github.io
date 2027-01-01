@@ -86,11 +86,13 @@ h1 i { color:var(--blue); font-style:normal; margin-left:.02em }
 .section,footer { border-top:1px solid var(--line); padding-block:clamp(40px,4.4vw,84px) }
 h2 { font-size:clamp(34px,3vw,54px); line-height:1.18; letter-spacing:-.052em; font-weight:650 }
 #skills { padding-top:clamp(28px,2.2vw,44px) }
-dl { display:grid; grid-template-columns:1.13fr 1.18fr 1.1fr .8fr; gap:clamp(14px,1.5vw,32px); margin-top:clamp(24px,1.95vw,40px) }
+dl { display:grid; grid-template-columns:1.13fr 1.18fr 1.1fr .8fr; gap:clamp(28px,2.6vw,46px) clamp(14px,1.5vw,32px); margin-top:clamp(24px,1.95vw,40px) }
+.soft-skills { grid-column:1 / -1 }
 dt { font-size:clamp(17px,1.43vw,25px); letter-spacing:-.035em; font-weight:650 }
 dd { display:flex; flex-wrap:wrap; gap:6px; margin-top:15px }
 dd span { display:inline-flex; gap:.55em; align-items:center; background:var(--badge); color:#fff; font-size:clamp(12px,.91vw,16px); font-weight:750; line-height:1; letter-spacing:.008em; border-radius:5px; padding:.63em .79em; white-space:nowrap }
-dd img { width:1.36em; height:1.36em }
+dd img,dd svg { width:1.36em; height:1.36em }
+dd b { font-weight:inherit }
 dd img[src$="webgl.svg"] { width:2em; height:2em; margin-block:-.32em }
 #about,#contact { display:grid; grid-template-columns:1fr 2fr; align-items:baseline }
 #about p { max-width:65ch; font-size:clamp(17px,1.32vw,22px); line-height:1.65; color:#414651; letter-spacing:-.012em }
