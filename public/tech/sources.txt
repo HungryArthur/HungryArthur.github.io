@@ -1,8 +1,3 @@
-Go, PostgreSQL, Docker, Python, ROS, OpenCV, Three.js and WebGL
-Devicon, MIT — https://github.com/devicons/devicon
-See devicon-license.txt.
-
-Polars — https://simpleicons.org/?q=polars
-CatBoost — https://catboost.ai/ (site icon)
-
-Logos belong to their respective owners and identify technologies used.
+Technology logos from Simple Icons (CC0) — https://github.com/simple-icons/simple-icons
+CatBoost site icon — https://catboost.ai/
+All trademarks are the property of their respective owners.

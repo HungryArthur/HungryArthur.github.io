@@ -10,6 +10,7 @@
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/contour-day.webp" as="image">
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/roadmap.css">
   <script type="module" src="/src/main.js"></script>
 </head>
 <body id="top">
@@ -51,35 +52,117 @@
         <div>
           <dt data-en="Backend">Бэкенд</dt>
           <dd>
-            <span><img src="/tech/go.svg" alt="" width="34" height="34">Go</span>
-            <span><img src="/tech/postgresql.svg" alt="" width="34" height="34">PostgreSQL</span>
-            <span><img src="/tech/docker.svg" alt="" width="34" height="34">Docker</span>
+            <span style="--badge:#007e9f"><img src="/tech/go.svg" width="18" height="18" alt="">Go</span>
+            <span style="--badge:#33658d"><img src="/tech/postgresql.svg" width="18" height="18" alt="">PostgreSQL</span>
+            <span style="--badge:#1166dc"><img src="/tech/docker.svg" width="18" height="18" alt="">Docker</span>
           </dd>
         </div>
         <div>
           <dt data-en="Machine learning">Машинное обучение</dt>
           <dd>
-            <span><img src="/tech/python.svg" alt="" width="34" height="34">Python</span>
-            <span><img src="/tech/polars.svg" alt="" width="34" height="34">Polars</span>
-            <span><img src="/tech/catboost.png" alt="" width="34" height="34">CatBoost</span>
+            <span style="--badge:#326b9b"><img src="/tech/python.svg" width="18" height="18" alt="">Python</span>
+            <span style="--badge:#1f61db"><img src="/tech/polars.svg" width="18" height="18" alt="">Polars</span>
+            <span style="--badge:#3b3234"><img src="/tech/catboost.png" width="18" height="18" alt="">CatBoost</span>
           </dd>
         </div>
         <div>
           <dt data-en="Robotics">Робототехника</dt>
           <dd>
-            <span><img src="/tech/ros.svg" alt="" width="34" height="34">ROS</span>
-            <span><img src="/tech/opencv.svg" alt="" width="34" height="34">OpenCV</span>
-            <span><img src="/tech/python.svg" alt="" width="34" height="34">Python</span>
+            <span style="--badge:#23324e"><img src="/tech/ros.svg" width="18" height="18" alt="">ROS</span>
+            <span style="--badge:#6144cc"><img src="/tech/opencv.svg" width="18" height="18" alt="">OpenCV</span>
+            <span style="--badge:#326b9b"><img src="/tech/python.svg" width="18" height="18" alt="">Python</span>
           </dd>
         </div>
         <div>
           <dt data-en="Architecture & 3D">Архитектура и 3D</dt>
           <dd>
-            <span><img src="/tech/threejs.svg" alt="" width="34" height="34">Three.js</span>
-            <span><img src="/tech/webgl.svg" alt="" width="34" height="34">WebGL</span>
+            <span style="--badge:#202126"><img src="/tech/threedotjs.svg" width="18" height="18" alt="">Three.js</span>
+            <span style="--badge:#a12131"><img src="/tech/webgl.svg" width="18" height="18" alt="">WebGL</span>
           </dd>
         </div>
       </dl>
+    </section>
+    <section id="roadmap" class="wrap section" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title" data-en="My journey">Мой путь</h2>
+      <ol class="timeline">
+        <li>
+          <div class="period" data-en="December 2026">Декабрь 2026</div>
+          <div class="experience">
+            <h3><span data-en="Kodlumo">Kodlumo</span></h3>
+            <p data-en="I’m building a platform where students can join SQL classes, submit assignments and review each other’s code.">Создаю платформу для практики программирования. В ней можно вести SQL-классы, сдавать задания и проверять решения друг друга.</p>
+            <div class="stack">React · Go · PostgreSQL</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="December 2026">Декабрь 2026</div>
+          <div class="experience">
+            <h3><span data-en="Memzis">Memzis</span></h3>
+            <p data-en="I brought 13 party games together on one site. Players can create rooms, pick teams and play together in real time.">Собрал 13 настольных игр для компании на одном сайте. Игроки создают комнаты, выбирают команды и играют вместе в реальном времени.</p>
+            <div class="stack">React · Node.js · Socket.IO</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="November 2026">Ноябрь 2026</div>
+          <div class="experience">
+            <h3><a href="https://github.com/HungryArthur/ros_champ" target="_blank" rel="noopener"><span data-en="TurtleBro delivery robot">Робот-курьер TurtleBro</span><svg><use href="#arrow"/></svg></a></h3>
+            <p data-en="I programmed a delivery robot to follow lane markings, recognise traffic lights and park using visual markers.">Настроил движение робота по разметке. По изображению с камеры он распознаёт светофор, находит ориентиры и паркуется.</p>
+            <div class="stack">Python · ROS · OpenCV</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="September 2026">Сентябрь 2026</div>
+          <div class="experience">
+            <h3><a href="https://github.com/HungryArthur/ltv-lab" target="_blank" rel="noopener"><span data-en="Customer LTV Lab">Customer LTV Lab</span><svg><use href="#arrow"/></svg></a></h3>
+            <p data-en="I built a model to predict 30-day customer value and a dashboard for testing its results.">Разработал модель прогноза ценности клиента за 30 дней и панель для проверки результатов.</p>
+            <div class="stack">Python · Go · CatBoost</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="March – April 2026">Март — апрель 2026</div>
+          <div class="experience">
+            <h3><a href="https://github.com/HungryArthur/ai-resume" target="_blank" rel="noopener"><span data-en="CV matching">Подбор резюме под вакансию</span><svg><use href="#arrow"/></svg></a></h3>
+            <p data-en="I built an app to match CVs to jobs, with model fine-tuning and a Docker Compose setup.">Собрал приложение для сопоставления резюме и вакансий. Настроил дообучение модели и запуск через Docker Compose.</p>
+            <div class="stack">Python · Streamlit · Docker</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="January – February 2026">Январь — февраль 2026</div>
+          <div class="experience">
+            <h3><a href="https://github.com/HungryArthur/champ" target="_blank" rel="noopener"><span data-en="Machine learning competition">Чемпионат по машинному обучению</span><svg><use href="#arrow"/></svg></a></h3>
+            <p data-en="For the regional round, I developed a model to assess route hazards and evacuation difficulty.">На региональном этапе разработал модель, которая оценивает опасность участков маршрута и сложность эвакуации.</p>
+            <div class="stack">FastAPI · Airflow · Docker</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="February 2025 – October 2026">Февраль 2025 — октябрь 2026</div>
+          <div class="experience">
+            <h3><span data-en="Polyalphia">Polyalphia</span></h3>
+            <p data-en="I designed a trading system in Go and implemented a Bayesian filter and a dashboard for analysing data.">Спроектировал торговую систему на Go. Реализовал байесовский фильтр и панель для анализа данных.</p>
+            <div class="stack">Go · SQLite</div>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="2025">2025</div>
+          <div class="experience">
+            <h3><span data-en="Data science studies">Обучение Data Science</span></h3>
+            <p data-en="I studied data analysis and machine learning.">Изучал анализ данных и машинное обучение.</p>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="2024">2024</div>
+          <div class="experience">
+            <h3><span data-en="SQL on Stepik">SQL на Stepik</span></h3>
+            <p data-en="I studied SQL on Stepik and practised writing queries in interactive exercises.">Изучал SQL на курсах Stepik и отрабатывал запросы в интерактивном тренажёре.</p>
+          </div>
+        </li>
+        <li>
+          <div class="period" data-en="Since 2024">С 2024 года</div>
+          <div class="experience">
+            <h3><span data-en="Phystech College">Физтех-колледж</span></h3>
+            <p data-en="I’m studying Information Systems and Programming.">Учусь по специальности «Информационные системы и программирование».</p>
+          </div>
+        </li>
+      </ol>
     </section>
     <section id="about" class="wrap section">
       <h2 data-en="About me">Обо мне</h2>

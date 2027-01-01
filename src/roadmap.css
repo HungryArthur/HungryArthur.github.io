@@ -1,0 +1,26 @@
+#roadmap { --axis:26%; --space:clamp(24px,3.1vw,56px) }
+.timeline { list-style:none; padding:0; margin:clamp(34px,3.6vw,62px) 0 0 }
+.timeline li { display:grid; grid-template-columns:var(--axis) 1fr; position:relative; padding-bottom:clamp(36px,3.4vw,64px) }
+.timeline li:last-child { padding-bottom:0 }
+.timeline li:not(:last-child)::before { content:""; position:absolute; top:15px; bottom:-15px; width:1px; background:#cdd9f5; left:var(--axis) }
+.timeline li::after { content:""; position:absolute; top:15px; left:var(--axis); translate:-50% -50%; width:10px; height:10px; background:var(--blue); border:4px solid white; box-shadow:0 0 0 1px #adc1ff; border-radius:50% }
+.timeline li:first-child::after { box-shadow:0 0 0 5px #e6edff; border-color:var(--blue) }
+.period { padding-right:22px; color:var(--secondary); font-size:clamp(14px,1.13vw,19px); line-height:30px; font-weight:600; letter-spacing:-.01em; text-wrap:balance }
+.experience { padding-left:var(--space) }
+.experience h3 { font-size:clamp(23px,1.9vw,33px); letter-spacing:-.04em; line-height:1.16; font-weight:700; margin:0 }
+.experience a { display:inline-flex; gap:10px; align-items:center }
+.experience a:hover { color:var(--blue) }
+.experience svg { width:.75em; height:.75em; color:var(--secondary) }
+.experience p { max-width:70ch; color:#444a53; font-size:clamp(16px,1.2vw,20px); line-height:1.55; margin:10px 0 0; text-wrap:pretty }
+.stack { color:var(--secondary); font:clamp(12px,.95vw,16px) var(--mono); margin-top:13px }
+@media(max-width:760px) {
+  #roadmap { --axis:9px }
+  .timeline li { display:block; padding-left:36px }
+  .timeline li::after { width:8px; height:8px }
+  .timeline li:first-child::after { box-shadow:0 0 0 3px #e6edff }
+  .period { font-size:13px; padding:0; margin-bottom:6px; color:var(--blue) }
+  .experience { padding:0 }
+  .experience h3 { font-size:22px }
+  .experience p { font-size:15px; margin-top:8px }
+  .stack { margin-top:10px; line-height:1.6 }
+}
